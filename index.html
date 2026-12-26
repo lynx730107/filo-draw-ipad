@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Filo Draw">
+  <title>Filo Draw — Impara a disegnare su carta</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="brand" id="brandHomeBtn" type="button" title="Torna al catalogo">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M4 22 C8 19, 10 9, 16 11 C20 12.5, 19 20, 24 6" stroke="#222222" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="6" r="2.2" fill="#D95D39"/>
+          </svg>
+        </span>
+        <span class="brand-title">Filo Draw</span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Navigazione principale">
+        <button class="nav-tab active" type="button" data-tab="lessons" id="tabLessons">Lezioni</button>
+        <button class="nav-tab" type="button" data-tab="journal" id="tabJournal">Diario</button>
+        <button class="nav-tab" type="button" data-tab="create" id="tabCreate">Crea</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: CATALOGO LEZIONI -->
+    <section id="view-catalog" class="view active">
+      <div class="section-intro">
+        <div>
+          <h1>Prendi carta e matita</h1>
+          <p>Appoggia l'iPad accanto al tuo foglio e segui i tratti animati passo dopo passo. Le linee blu guidano le proporzioni, quelle in grafite costruiscono il disegno.</p>
+        </div>
+        <button class="btn btn-soft" type="button" id="importCatalogJsonBtn">Importa lezione JSON</button>
+        <input type="file" id="importCatalogJsonInput" accept=".json,application/json" hidden>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtra lezioni">
+        <button class="pill-toggle active" type="button" data-filter="all">Tutte</button>
+        <button class="pill-toggle" type="button" data-filter="Facile">Facile</button>
+        <button class="pill-toggle" type="button" data-filter="Intermedio">Intermedio</button>
+        <button class="pill-toggle" type="button" data-filter="Avanzato">Avanzato</button>
+        <button class="pill-toggle" type="button" data-filter="custom">Le mie</button>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <!-- VIEW 1B: PLAYER PASSO-PASSO -->
+    <section id="view-player" class="view">
+      <div class="player-topbar">
+        <div class="player-title-wrap">
+          <button class="btn btn-sm" type="button" id="backToCatalogBtn">← Catalogo</button>
+          <h2 id="playerLessonTitle">Titolo Lezione</h2>
+          <span id="playerLessonBadge" class="badge badge-easy">Facile</span>
+        </div>
+        <div class="player-topbar-actions">
+          <button class="btn btn-sm" type="button" id="toggleWakeLockBtn" title="Mantieni lo schermo acceso mentre disegni">
+            Schermo attivo: OFF
+          </button>
+          <button class="btn btn-blue btn-sm" type="button" id="openVerifyBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Verifica proporzioni
+          </button>
+        </div>
+      </div>
+
+      <div class="player-layout">
+        <!-- Foglio interattivo -->
+        <div class="paper-stage-wrap">
+          <div class="paper-sheet">
+            <svg id="playerSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <g id="playerGridLayer" opacity="0" pointer-events="none">
+                <line x1="133.33" y1="0" x2="133.33" y2="400" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="266.66" y1="0" x2="266.66" y2="400" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="133.33" x2="400" y2="133.33" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="266.66" x2="400" y2="266.66" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <rect x="1" y="1" width="398" height="398" fill="none" stroke="#EAE4D8" stroke-width="1"/>
+              </g>
+              <g id="playerPastLayer"></g>
+              <g id="playerActiveLayer"></g>
+              <g id="pencilCursor" style="display:none;" pointer-events="none">
+                <circle cx="0" cy="0" r="5.5" fill="#D95D39" opacity="0.25"/>
+                <circle cx="0" cy="0" r="3" fill="#D95D39"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-toolbar">
+            <div class="toggle-group">
+              <button class="pill-toggle active" type="button" id="toggleGuidesBtn">Linee guida</button>
+              <button class="pill-toggle" type="button" id="toggleGridBtn">Griglia 3×3</button>
+              <button class="pill-toggle active-warm" type="button" id="toggleLoopBtn">Loop: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pannello istruzioni e controlli -->
+        <div class="player-panel">
+          <div class="card step-progress-card">
+            <div class="step-header-row">
+              <span class="step-counter" id="stepCounterText">Passo 1 di 5</span>
+              <span class="muted-hint">Tocca un segmento per saltare</span>
+            </div>
+            <div class="progress-segments" id="progressSegments"></div>
+          </div>
+
+          <div class="card instruction-card">
+            <h3 id="stepTitle">Titolo del passo</h3>
+            <p class="instruction-text" id="stepInstruction">Istruzione del passo...</p>
+            <div class="tip-box">
+              <strong>Consiglio tecnico</strong>
+              <span id="stepTip">Consiglio pratico...</span>
+            </div>
+          </div>
+
+          <div class="card controls-card">
+            <div class="playback-row">
+              <button class="btn btn-primary" type="button" id="playPauseBtn" style="min-width:112px;">Pausa</button>
+              <button class="btn" type="button" id="replayStepBtn" title="Ripeti passo (R)">Ripeti</button>
+              <div class="speed-group" role="group" aria-label="Velocità animazione">
+                <button class="speed-btn" type="button" data-speed="0.5">0.5x</button>
+                <button class="speed-btn active" type="button" data-speed="1">1x</button>
+                <button class="speed-btn" type="button" data-speed="1.5">1.5x</button>
+                <button class="speed-btn" type="button" data-speed="2">2x</button>
+              </div>
+            </div>
+
+            <div class="nav-steps-row">
+              <button class="btn" type="button" id="prevStepBtn">← Precedente</button>
+              <button class="btn btn-primary" type="button" id="nextStepBtn">Successivo →</button>
+            </div>
+
+            <div class="shortcuts-hint">
+              Tastiera esterna: <kbd>Spazio</kbd> Play/Pausa · <kbd>R</kbd> Ripeti · <kbd>←</kbd> <kbd>→</kbd> Passo
+            </div>
+          </div>
+
+          <div class="completion-banner" id="completionBanner">
+            <h4>Ultimo passo raggiunto!</h4>
+            <p>Quando hai finito il disegno su carta, segnalo come completato o fotografa il tuo foglio per il Diario.</p>
+            <div class="completion-actions">
+              <button class="btn btn-success btn-sm" type="button" id="markCompletedBtn">Segna come completata ✓</button>
+              <button class="btn btn-primary btn-sm" type="button" id="saveToJournalFromPlayerBtn">Salva foto nel Diario</button>
+              <button class="btn btn-sm" type="button" id="finishBackBtn">Torna al catalogo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DIARIO DEI PROGRESSI -->
+    <section id="view-journal" class="view">
+      <div class="section-intro">
+        <div>
+          <h1>Il tuo Diario</h1>
+          <p>Raccogli le foto dei tuoi disegni su carta. Le immagini restano salvate offline in IndexedDB sul tuo iPad.</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="openNewJournalBtn">+ Aggiungi disegno</button>
+      </div>
+
+      <div id="journalContainer"></div>
+    </section>
+
+    <!-- VIEW 3: EDITOR DI AUTHORING ("CREA") -->
+    <section id="view-create" class="view">
+      <div class="section-intro">
+        <div>
+          <h1>Crea una lezione</h1>
+          <p>Disegna i tratti passo dopo passo con dito o Apple Pencil sul foglio 400×400, provali nel player o esportali in JSON.</p>
+        </div>
+        <div class="header-action-group">
+          <button class="btn btn-sm" type="button" id="authorNewLessonBtn">Nuova lezione</button>
+          <button class="btn btn-sm" type="button" id="authorImportBtn">Importa JSON</button>
+          <input type="file" id="authorImportInput" accept=".json,application/json" hidden>
+          <button class="btn btn-sm" type="button" id="authorExportBtn">Esporta JSON</button>
+          <button class="btn btn-primary btn-sm" type="button" id="authorTestPlayerBtn">Salva e prova ▶</button>
+        </div>
+      </div>
+
+      <div class="author-layout">
+        <!-- Area di disegno -->
+        <div class="card author-canvas-card">
+          <div class="author-tools-bar">
+            <div class="tool-seg" role="group" aria-label="Strumento">
+              <button class="tool-btn active" type="button" data-tool="freehand">Mano libera</button>
+              <button class="tool-btn" type="button" data-tool="line">Linea</button>
+              <button class="tool-btn" type="button" data-tool="ellipse">Ellisse</button>
+            </div>
+            <div class="tool-seg" role="group" aria-label="Tipo tratto">
+              <button class="tool-btn" type="button" data-stype="guide" style="color:var(--guide-blue);">Guida</button>
+              <button class="tool-btn active" type="button" data-stype="pencil">Matita</button>
+              <button class="tool-btn" type="button" data-stype="shading" style="color:var(--text-secondary);">Ombra</button>
+            </div>
+          </div>
+
+          <div class="author-paper" id="authorPaper">
+            <svg id="authorSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <g id="authorGridLayer" opacity="0" pointer-events="none">
+                <line x1="133.33" y1="0" x2="133.33" y2="400" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="266.66" y1="0" x2="266.66" y2="400" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="133.33" x2="400" y2="133.33" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="266.66" x2="400" y2="266.66" stroke="#D5CEC0" stroke-width="1" stroke-dasharray="4 4"/>
+                <rect x="1" y="1" width="398" height="398" fill="none" stroke="#EAE4D8" stroke-width="1"/>
+              </g>
+              <g id="authorPastLayer"></g>
+              <g id="authorCurrentLayer"></g>
+              <g id="authorPreviewLayer"></g>
+            </svg>
+          </div>
+
+          <div class="stage-toolbar">
+            <div class="author-canvas-actions">
+              <button class="btn btn-sm" type="button" id="authorUndoBtn">Annulla</button>
+              <button class="btn btn-sm" type="button" id="authorRedoBtn" disabled>Ripeti</button>
+              <button class="pill-toggle" type="button" id="authorGridBtn">Griglia 3×3</button>
+              <button class="btn btn-sm btn-danger" type="button" id="authorClearStepBtn">Pulisci passo</button>
+            </div>
+            <span id="authorStrokeCount" class="muted-hint">0 tratti in questo passo</span>
+          </div>
+        </div>
+
+        <!-- Pannello metadati e step -->
+        <div class="author-panel">
+          <div class="card form-card">
+            <div class="form-row-2">
+              <div class="form-row">
+                <label class="form-label" for="authorTitle">Titolo lezione</label>
+                <input class="form-input" id="authorTitle" type="text" placeholder="Es. Foglia d'Acero">
+              </div>
+              <div class="form-row">
+                <label class="form-label" for="authorDifficulty">Difficoltà</label>
+                <select class="form-select" id="authorDifficulty">
+                  <option value="Facile">Facile</option>
+                  <option value="Intermedio">Intermedio</option>
+                  <option value="Avanzato">Avanzato</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="authorDesc">Descrizione breve</label>
+              <input class="form-input" id="authorDesc" type="text" placeholder="Breve descrizione del soggetto">
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="step-manager-header">
+              <span class="form-label">Passi della lezione</span>
+              <div class="step-manager-actions">
+                <button class="btn btn-sm" type="button" id="authorMoveStepLeftBtn" title="Sposta passo indietro">←</button>
+                <button class="btn btn-sm" type="button" id="authorMoveStepRightBtn" title="Sposta passo avanti">→</button>
+                <button class="btn btn-sm btn-soft" type="button" id="authorAddStepBtn">+ Passo</button>
+                <button class="btn btn-sm btn-danger" type="button" id="authorDeleteStepBtn">Elimina</button>
+              </div>
+            </div>
+            <div class="steps-pills" id="authorStepPills"></div>
+
+            <div class="form-row">
+              <label class="form-label" for="authorStepTitle">Titolo del passo</label>
+              <input class="form-input" id="authorStepTitle" type="text" placeholder="Es. Forme di costruzione">
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="authorStepInstruction">Istruzione</label>
+              <textarea class="form-textarea" id="authorStepInstruction" placeholder="Spiega chiaramente cosa disegnare sul foglio..."></textarea>
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="authorStepTip">Consiglio tecnico</label>
+              <input class="form-input" id="authorStepTip" type="text" placeholder="Es. Tieni la mano leggera con una matita HB">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: VERIFICA PROPORZIONI CON FOTOCAMERA -->
+  <div class="modal-backdrop" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-header">
+        <h3 id="verifyModalTitle">Verifica proporzioni</h3>
+        <button class="btn btn-sm" type="button" id="closeVerifyBtn">Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="verify-stage" id="verifyStage">
+          <video id="verifyVideo" autoplay playsinline muted></video>
+          <img id="verifyPhotoImg" class="verify-photo" alt="Foto del tuo disegno">
+          <div class="verify-placeholder" id="verifyPlaceholder">
+            Inquadra il tuo foglio con la fotocamera dell'iPad oppure carica una foto dal rullino.<br>
+            Puoi trascinare, pizzicare e ruotare la guida per allinearla al foglio.
+          </div>
+          <div class="verify-overlay-svg" id="verifyOverlayWrap">
+            <svg id="verifyOverlaySvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+
+        <div class="verify-actions-row">
+          <div class="verify-source-btns">
+            <button class="btn btn-sm btn-primary" type="button" id="startCameraBtn">Attiva fotocamera</button>
+            <button class="btn btn-sm" type="button" id="uploadVerifyPhotoBtn">Carica foto</button>
+            <input type="file" id="uploadVerifyPhotoInput" accept="image/*" hidden>
+          </div>
+          <div class="verify-mode-btns">
+            <button class="pill-toggle active" type="button" id="verifyModeToggleBtn">Fino a questo passo</button>
+            <button class="btn btn-sm" type="button" id="verifyResetBtn">Centra</button>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label for="verifyOpacityRange">Opacità</label>
+          <input type="range" id="verifyOpacityRange" min="10" max="90" value="55">
+          <span id="verifyOpacityVal">55%</span>
+        </div>
+
+        <div class="slider-row">
+          <label for="verifyScaleRange">Scala</label>
+          <input type="range" id="verifyScaleRange" min="50" max="160" value="100">
+          <span id="verifyScaleVal">100%</span>
+        </div>
+
+        <div class="slider-row">
+          <label for="verifyRotateRange">Rotazione</label>
+          <input type="range" id="verifyRotateRange" min="-45" max="45" value="0">
+          <span id="verifyRotateVal">0°</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AGGIUNGI VOCE AL DIARIO -->
+  <div class="modal-backdrop" id="journalModal" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 id="journalModalTitle">Salva nel Diario</h3>
+        <button class="btn btn-sm" type="button" id="closeJournalModalBtn">Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="form-label" for="journalLessonSelect">Lezione</label>
+          <select class="form-select" id="journalLessonSelect"></select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Foto del disegno su carta</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-soft" type="button" id="journalUploadBtn">Scatta o scegli foto</button>
+            <input type="file" id="journalFileInput" accept="image/*" capture="environment" hidden>
+          </div>
+          <div id="journalPreviewWrap" class="journal-preview-wrap">
+            <img id="journalPreviewImg" alt="Anteprima foto">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="journalNoteInput">Nota personale (opzionale)</label>
+          <textarea class="form-textarea" id="journalNoteInput" placeholder="Es. Prima prova con matita 2B, soddisfatto delle proporzioni!"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm" type="button" id="cancelJournalModalBtn">Annulla</button>
+        <button class="btn btn-sm btn-primary" type="button" id="saveJournalEntryBtn">Salva nel Diario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LIGHTBOX FOTO DIARIO -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-box" style="max-width:760px;">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Disegno</h3>
+        <button class="btn btn-sm" type="button" id="closeLightboxBtn">Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <img id="lightboxImg" alt="Disegno ingrandito" class="lightbox-img">
+        <p id="lightboxMeta" class="muted-hint"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CONFERMA -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Conferma</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.95rem;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm" type="button" id="confirmCancelBtn">Annulla</button>
+        <button class="btn btn-sm btn-danger" type="button" id="confirmOkBtn">Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
