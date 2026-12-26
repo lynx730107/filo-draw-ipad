@@ -1,4 +1,4 @@
-const CACHE_NAME = 'filo-draw-ipad-v5';
+const CACHE_NAME = 'filo-draw-ipad-v6';
 const ASSETS = [
   './',
   './index.html',

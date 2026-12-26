@@ -1334,5 +1334,197 @@ export const BUILTIN_LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: 'uomo-tigre',
+    title: 'L’Uomo Tigre (Stile Manga Classico)',
+    difficulty: 'Avanzato',
+    description: 'Un tributo al grande classico anni ’70: costruzione simmetrica della maschera felina con basette e strisce, sguardo feroce, bocca ringhiante con zanne, spalle da lottatore e l’iconico mantello a colletto alto.',
+    steps: [
+      {
+        title: 'Assi proporzionali, cranio e struttura da lottatore',
+        instruction: 'Traccia l’asse verticale centrale, il cerchio del cranio, le linee orizzontali di occhi e muso, la mascella squadrata e le linee guida del collo possente e delle spalle larghe.',
+        tip: 'Rispetto a un volto normale, disegna il collo quasi largo quanto la mascella: è la proporzione che comunica subito la forza fisica di un lottatore.',
+        strokes: [
+          { type: 'guide', d: 'M 200 58 L 200 374' },
+          { type: 'guide', d: 'M 136 150 A 64 64 0 1 0 264 150 A 64 64 0 1 0 136 150 Z' },
+          { type: 'guide', d: 'M 124 162 L 276 162' },
+          { type: 'guide', d: 'M 158 202 L 242 202' },
+          { type: 'guide', d: 'M 142 214 L 156 248 L 200 264 L 244 248 L 258 214' },
+          { type: 'guide', d: 'M 156 250 L 146 294 L 58 328' },
+          { type: 'guide', d: 'M 244 250 L 254 294 L 342 328' }
+        ]
+      },
+      {
+        title: 'Sagoma della maschera, orecchie feline e basette',
+        instruction: 'Definisci la sommità della testa, le due orecchie da tigre inclinate verso l’esterno, i tre ciuffi curvi di pelo ai lati delle guance (basette feline) e il profilo robusto della mascella.',
+        tip: 'Incurva leggermente i ciuffi laterali verso l’esterno e il basso: linee troppo dritte a zig-zag irrigidirebbero la silhouette.',
+        strokes: [
+          { type: 'pencil', d: 'M 172 95 C 188 87, 212 87, 228 95' },
+          { type: 'pencil', d: 'M 142 118 C 126 102, 122 80, 138 76 C 152 73, 166 84, 172 95' },
+          { type: 'pencil', d: 'M 145 109 C 136 98, 134 86, 142 84 C 150 83, 159 90, 163 97' },
+          { type: 'pencil', d: 'M 258 118 C 274 102, 278 80, 262 76 C 248 73, 234 84, 228 95' },
+          { type: 'pencil', d: 'M 255 109 C 264 98, 266 86, 258 84 C 250 83, 241 90, 237 97' },
+          { type: 'pencil', d: 'M 142 118 C 134 128, 130 138, 128 148 C 116 150, 108 154, 102 161 C 112 162, 118 164, 122 168 C 108 172, 100 179, 96 188 C 108 189, 118 190, 124 194 C 116 200, 112 206, 112 214 C 122 214, 132 215, 142 218' },
+          { type: 'pencil', d: 'M 258 118 C 266 128, 270 138, 272 148 C 284 150, 292 154, 298 161 C 288 162, 282 164, 278 168 C 292 172, 300 179, 304 188 C 292 189, 282 190, 276 194 C 284 200, 288 206, 288 214 C 278 214, 268 215, 258 218' },
+          { type: 'pencil', d: 'M 142 218 C 146 239, 162 255, 184 262 C 194 265, 206 265, 216 262 C 238 255, 254 239, 258 218' }
+        ]
+      },
+      {
+        title: 'Sguardo feroce: sopracciglia aggrottate e occhi',
+        instruction: 'Disegna le sopracciglia spesse inclinate verso la radice del naso con tre rughe di tensione al centro, poi gli occhi affilati con iridi concentrate e la piega sotto le palpebre.',
+        tip: 'Più l’angolo interno delle sopracciglia scende verso il naso, più lo sguardo diventa determinato e grintoso in perfetto stile manga anni ’70.',
+        strokes: [
+          { type: 'pencil', d: 'M 140 144 C 158 141, 178 147, 194 161 L 190 165 C 176 155, 158 151, 142 153 Z' },
+          { type: 'pencil', d: 'M 260 144 C 242 141, 222 147, 206 161 L 210 165 C 224 155, 242 151, 258 153 Z' },
+          { type: 'pencil', d: 'M 195 144 L 196 157' },
+          { type: 'pencil', d: 'M 205 144 L 204 157' },
+          { type: 'pencil', d: 'M 200 139 L 200 153' },
+          { type: 'pencil', d: 'M 148 159 C 160 154, 176 158, 188 167' },
+          { type: 'pencil', d: 'M 149 162 C 160 172, 176 173, 187 168' },
+          { type: 'pencil', d: 'M 164 162 A 5 5.5 0 1 0 174 162 A 5 5.5 0 1 0 164 162 Z' },
+          { type: 'pencil', d: 'M 167 161 A 2 2 0 1 0 171 161 A 2 2 0 1 0 167 161 Z' },
+          { type: 'pencil', d: 'M 152 175 C 164 179, 176 178, 185 173' },
+          { type: 'pencil', d: 'M 252 159 C 240 154, 224 158, 212 167' },
+          { type: 'pencil', d: 'M 251 162 C 240 172, 224 173, 213 168' },
+          { type: 'pencil', d: 'M 226 162 A 5 5.5 0 1 0 236 162 A 5 5.5 0 1 0 226 162 Z' },
+          { type: 'pencil', d: 'M 229 161 A 2 2 0 1 0 233 161 A 2 2 0 1 0 229 161 Z' },
+          { type: 'pencil', d: 'M 248 175 C 236 179, 224 178, 215 173' }
+        ]
+      },
+      {
+        title: 'Naso felino, muso e bocca ringhiante con zanne',
+        instruction: 'Costruisci il ponte largo del naso, il tartufo felino, il contorno arrotondato del muso bianco con i puntini dei baffi e la bocca ringhiante completa di denti serrati e quattro zanne affilate.',
+        tip: 'Disegna prima l’arco completo della bocca e poi inserisci le quattro zanne ai lati: manterranno subito proporzione e simmetria.',
+        strokes: [
+          { type: 'pencil', d: 'M 191 167 C 189 177, 186 184, 184 190' },
+          { type: 'pencil', d: 'M 209 167 C 211 177, 214 184, 216 190' },
+          { type: 'pencil', d: 'M 182 190 C 192 185, 208 185, 218 190 C 214 200, 206 205, 200 206 C 194 205, 186 200, 182 190 Z' },
+          { type: 'pencil', d: 'M 200 206 L 200 213' },
+          { type: 'pencil', d: 'M 178 191 C 160 196, 151 211, 157 228 C 162 242, 173 252, 185 256' },
+          { type: 'pencil', d: 'M 222 191 C 240 196, 249 211, 243 228 C 238 242, 227 252, 215 256' },
+          { type: 'pencil', d: 'M 163 218 C 175 209, 190 210, 200 214 C 210 210, 225 209, 237 218' },
+          { type: 'pencil', d: 'M 163 218 C 171 238, 186 244, 200 244 C 214 244, 229 238, 237 218' },
+          { type: 'pencil', d: 'M 171 215 L 176 231 L 182 215' },
+          { type: 'pencil', d: 'M 229 215 L 224 231 L 218 215' },
+          { type: 'pencil', d: 'M 182 215 L 184 221 L 216 221 L 218 215' },
+          { type: 'pencil', d: 'M 192 214 L 192 221' },
+          { type: 'pencil', d: 'M 200 214 L 200 221' },
+          { type: 'pencil', d: 'M 208 214 L 208 221' },
+          { type: 'pencil', d: 'M 175 237 L 181 225 L 186 239' },
+          { type: 'pencil', d: 'M 225 237 L 219 225 L 214 239' },
+          { type: 'pencil', d: 'M 186 239 L 189 233 L 211 233 L 214 239' },
+          { type: 'pencil', d: 'M 200 233 L 200 240' },
+          { type: 'pencil', d: 'M 184 252 C 194 256, 206 256, 216 252' },
+          { type: 'pencil', d: 'M 168 205 A 1.2 1.2 0 1 0 170.4 205 A 1.2 1.2 0 1 0 168 205 Z' },
+          { type: 'pencil', d: 'M 176 202 A 1.2 1.2 0 1 0 178.4 202 A 1.2 1.2 0 1 0 176 202 Z' },
+          { type: 'pencil', d: 'M 229.6 205 A 1.2 1.2 0 1 0 232 205 A 1.2 1.2 0 1 0 229.6 205 Z' },
+          { type: 'pencil', d: 'M 221.6 202 A 1.2 1.2 0 1 0 224 202 A 1.2 1.2 0 1 0 221.6 202 Z' }
+        ]
+      },
+      {
+        title: 'Le iconiche strisce nere della tigre su fronte e guance',
+        instruction: 'Disegna la striscia centrale a fiamma sulla fronte, le due strisce convergenti ai suoi lati, quelle sulle tempie e le due coppie di strisce affusolate sulle guance.',
+        tip: 'Fai puntare tutte le strisce verso il centro del volto: seguiranno la curvatura tridimensionale della maschera.',
+        strokes: [
+          { type: 'pencil', d: 'M 200 96 C 196 110, 194 120, 200 137 C 206 120, 204 110, 200 96 Z' },
+          { type: 'pencil', d: 'M 174 100 C 179 114, 185 125, 191 135 C 181 127, 172 117, 166 105 Z' },
+          { type: 'pencil', d: 'M 226 100 C 221 114, 215 125, 209 135 C 219 127, 228 117, 234 105 Z' },
+          { type: 'pencil', d: 'M 142 124 C 154 126, 166 131, 175 139 C 162 135, 149 133, 138 133 Z' },
+          { type: 'pencil', d: 'M 258 124 C 246 126, 234 131, 225 139 C 238 135, 251 133, 262 133 Z' },
+          { type: 'pencil', d: 'M 127 159 C 138 164, 146 169, 153 176 C 142 174, 133 170, 123 165 Z' },
+          { type: 'pencil', d: 'M 122 182 C 134 185, 145 189, 155 194 C 143 193, 132 191, 120 189 Z' },
+          { type: 'pencil', d: 'M 273 159 C 262 164, 254 169, 247 176 C 258 174, 267 170, 277 165 Z' },
+          { type: 'pencil', d: 'M 278 182 C 266 185, 255 189, 245 194 C 257 193, 268 191, 280 189 Z' }
+        ]
+      },
+      {
+        title: 'Collo possente, trapezi e torace da lottatore',
+        instruction: 'Traccia i lati robusti del collo, i muscoli a "V" (sternocleidomastoidei), i trapezi spessi e le linee essenziali di clavicole e pettorali.',
+        tip: 'Pochi segni anatomici netti sul petto bastano a suggerire massa muscolare senza appesantire il disegno.',
+        strokes: [
+          { type: 'pencil', d: 'M 157 248 C 159 268, 155 284, 144 297' },
+          { type: 'pencil', d: 'M 243 248 C 241 268, 245 284, 256 297' },
+          { type: 'pencil', d: 'M 167 262 C 176 280, 185 292, 194 302' },
+          { type: 'pencil', d: 'M 233 262 C 224 280, 215 292, 206 302' },
+          { type: 'pencil', d: 'M 155 276 C 142 282, 128 288, 114 294' },
+          { type: 'pencil', d: 'M 245 276 C 258 282, 272 288, 286 294' },
+          { type: 'pencil', d: 'M 200 326 L 200 374' },
+          { type: 'pencil', d: 'M 134 358 C 160 369, 184 369, 200 362' },
+          { type: 'pencil', d: 'M 266 358 C 240 369, 216 369, 200 362' },
+          { type: 'pencil', d: 'M 144 334 C 164 332, 180 334, 192 340' },
+          { type: 'pencil', d: 'M 256 334 C 236 332, 220 334, 208 340' }
+        ]
+      },
+      {
+        title: 'L’iconico mantello con colletto rialzato e fermaglio',
+        instruction: 'Disegna l’ampio colletto rigido che si slancia dietro la testa e le spalle, il fermaglio rotondo alla gola, le spalle drappeggiate del mantello e le pieghe principali del tessuto.',
+        tip: 'Aggiungere il doppio bordo lungo l’esterno del colletto dà subito rigidità e spessore da costume da ring.',
+        strokes: [
+          { type: 'pencil', d: 'M 106 296 C 84 268, 72 234, 76 196 C 98 209, 124 228, 158 250' },
+          { type: 'pencil', d: 'M 294 296 C 316 268, 328 234, 324 196 C 302 209, 276 228, 242 250' },
+          { type: 'pencil', d: 'M 85 210 C 86 240, 96 268, 116 294' },
+          { type: 'pencil', d: 'M 315 210 C 314 240, 304 268, 284 294' },
+          { type: 'pencil', d: 'M 190 311 A 10 10 0 1 0 210 311 A 10 10 0 1 0 190 311 Z' },
+          { type: 'pencil', d: 'M 195 311 A 5 5 0 1 0 205 311 A 5 5 0 1 0 195 311 Z' },
+          { type: 'pencil', d: 'M 190 307 C 158 300, 126 294, 96 296 C 66 312, 46 340, 34 376' },
+          { type: 'pencil', d: 'M 210 307 C 242 300, 274 294, 304 296 C 334 312, 354 340, 366 376' },
+          { type: 'pencil', d: 'M 191 317 C 152 324, 120 344, 102 376' },
+          { type: 'pencil', d: 'M 209 317 C 248 324, 280 344, 298 376' },
+          { type: 'pencil', d: 'M 122 304 C 94 322, 74 348, 62 376' },
+          { type: 'pencil', d: 'M 278 304 C 306 322, 326 348, 338 376' }
+        ]
+      },
+      {
+        title: 'Chiaroscuro anni ’70: riempimento strisce e ombre drammatiche',
+        instruction: 'Riempi con tratteggio deciso le strisce della maschera, il naso e il fondo della bocca; poi aggiungi l’ombra netta del mento sul collo, le ombre nell’interno del colletto, sul mantello e sotto i pettorali.',
+        tip: 'Su carta puoi ripassare le strisce nere della tigre con una matita morbida (2B o 4B) o un pennarello fine: il contrasto grafico farà esplodere il disegno.',
+        strokes: [
+          { type: 'shading', d: 'M 197 106 L 203 106' },
+          { type: 'shading', d: 'M 196 114 L 204 114' },
+          { type: 'shading', d: 'M 197 122 L 203 122' },
+          { type: 'shading', d: 'M 199 130 L 201 130' },
+          { type: 'shading', d: 'M 171 107 L 185 127' },
+          { type: 'shading', d: 'M 175 104 L 187 123' },
+          { type: 'shading', d: 'M 229 107 L 215 127' },
+          { type: 'shading', d: 'M 225 104 L 213 123' },
+          { type: 'shading', d: 'M 142 128 L 166 135' },
+          { type: 'shading', d: 'M 146 131 L 169 137' },
+          { type: 'shading', d: 'M 258 128 L 234 135' },
+          { type: 'shading', d: 'M 254 131 L 231 137' },
+          { type: 'shading', d: 'M 128 164 L 147 172' },
+          { type: 'shading', d: 'M 126 186 L 149 191' },
+          { type: 'shading', d: 'M 272 164 L 253 172' },
+          { type: 'shading', d: 'M 274 186 L 251 191' },
+          { type: 'shading', d: 'M 188 193 L 212 193' },
+          { type: 'shading', d: 'M 192 199 L 208 199' },
+          { type: 'shading', d: 'M 177 226 L 223 226' },
+          { type: 'shading', d: 'M 183 229 L 217 229' },
+          { type: 'shading', d: 'M 164 261 L 236 261' },
+          { type: 'shading', d: 'M 168 268 L 232 268' },
+          { type: 'shading', d: 'M 173 275 L 227 275' },
+          { type: 'shading', d: 'M 180 282 L 220 282' },
+          { type: 'shading', d: 'M 187 289 L 213 289' },
+          { type: 'shading', d: 'M 92 220 L 122 240' },
+          { type: 'shading', d: 'M 94 234 L 130 256' },
+          { type: 'shading', d: 'M 100 250 L 134 272' },
+          { type: 'shading', d: 'M 108 266 L 130 282' },
+          { type: 'shading', d: 'M 308 220 L 278 240' },
+          { type: 'shading', d: 'M 306 234 L 270 256' },
+          { type: 'shading', d: 'M 300 250 L 266 272' },
+          { type: 'shading', d: 'M 292 266 L 270 282' },
+          { type: 'shading', d: 'M 82 324 L 60 362' },
+          { type: 'shading', d: 'M 94 328 L 72 368' },
+          { type: 'shading', d: 'M 108 334 L 86 372' },
+          { type: 'shading', d: 'M 318 324 L 340 362' },
+          { type: 'shading', d: 'M 306 328 L 328 368' },
+          { type: 'shading', d: 'M 292 334 L 314 372' },
+          { type: 'shading', d: 'M 148 364 L 164 373' },
+          { type: 'shading', d: 'M 168 366 L 184 374' },
+          { type: 'shading', d: 'M 252 364 L 236 373' },
+          { type: 'shading', d: 'M 232 366 L 216 374' }
+        ]
+      }
+    ]
   }
 ];
